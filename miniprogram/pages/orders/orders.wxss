@@ -1,0 +1,98 @@
+.page {
+  min-height: 100vh;
+  background: #f7f3ef;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #3d2c1e;
+}
+
+.link {
+  font-size: 28rpx;
+  color: #c45c26;
+}
+
+.tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 24rpx;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 120rpx 0;
+  font-size: 28rpx;
+}
+
+.order-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(61, 44, 30, 0.06);
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.time {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.status {
+  font-size: 24rpx;
+  color: #c45c26;
+  background: #fff3ec;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+  font-size: 28rpx;
+}
+
+.name {
+  flex: 1;
+  color: #333;
+}
+
+.qty {
+  width: 80rpx;
+  text-align: center;
+  color: #666;
+}
+
+.subtotal {
+  width: 120rpx;
+  text-align: right;
+  color: #333;
+}
+
+.order-total {
+  margin-top: 16rpx;
+  text-align: right;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #c45c26;
+}

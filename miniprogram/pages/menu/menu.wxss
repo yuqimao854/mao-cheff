@@ -1,0 +1,118 @@
+.page {
+  min-height: 100vh;
+  background: #f7f3ef;
+  padding: 24rpx 24rpx 200rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #3d2c1e;
+}
+
+.link {
+  font-size: 28rpx;
+  color: #c45c26;
+}
+
+.dish-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(61, 44, 30, 0.06);
+}
+
+.dish-name {
+  display: block;
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.dish-price {
+  font-size: 28rpx;
+  color: #c45c26;
+  font-weight: 600;
+}
+
+.dish-actions {
+  display: flex;
+  align-items: center;
+}
+
+.btn {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.plus {
+  background: #c45c26;
+  color: #fff;
+}
+
+.minus {
+  background: #f0e6dc;
+  color: #c45c26;
+}
+
+.qty {
+  width: 48rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  padding: 24rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -8rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.count {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.total {
+  font-size: 32rpx;
+  color: #c45c26;
+  font-weight: 600;
+}
+
+.submit-btn {
+  background: #c45c26;
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+}
+
+.submit-btn::after {
+  border: none;
+}

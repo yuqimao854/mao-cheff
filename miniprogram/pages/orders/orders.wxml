@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="header">
+    <text class="title">订单列表</text>
+    <navigator url="/pages/menu/menu" class="link">去点菜</navigator>
+  </view>
+
+  <view class="tip">新订单会自动刷新</view>
+
+  <view class="empty" wx:if="{{orders.length === 0}}">还没有订单</view>
+
+  <view class="order-card" wx:for="{{orders}}" wx:key="_id">
+    <view class="order-head">
+      <text class="time">{{item.timeText}}</text>
+      <text class="status">待制作</text>
+    </view>
+    <view class="order-item" wx:for="{{item.items}}" wx:for-item="dish" wx:key="name">
+      <text class="name">{{dish.name}}</text>
+      <text class="qty">x{{dish.quantity}}</text>
+      <text class="subtotal">￥{{dish.price * dish.quantity}}</text>
+    </view>
+    <view class="order-total">合计 ￥{{item.total}}</view>
+  </view>
+</view>

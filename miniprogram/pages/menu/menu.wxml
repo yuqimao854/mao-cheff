@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="header">
+    <text class="title">今天想吃什么？</text>
+    <navigator url="/pages/orders/orders" class="link">查看订单</navigator>
+  </view>
+
+  <view class="dish-list">
+    <view class="dish-card" wx:for="{{dishes}}" wx:key="id">
+      <view class="dish-info">
+        <text class="dish-name">{{item.name}}</text>
+        <text class="dish-price">￥{{item.price}}</text>
+      </view>
+      <view class="dish-actions">
+        <view
+          class="btn minus"
+          wx:if="{{cart[item.id]}}"
+          data-id="{{item.id}}"
+          bindtap="onMinus"
+        >-</view>
+        <text class="qty" wx:if="{{cart[item.id]}}">{{cart[item.id]}}</text>
+        <view class="btn plus" data-id="{{item.id}}" bindtap="onAdd">+</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer" wx:if="{{cartCount > 0}}">
+    <view class="summary">
+      <text class="count">已选 {{cartCount}} 份</text>
+      <text class="total">合计 ￥{{total}}</text>
+    </view>
+    <button class="submit-btn" bindtap="onSubmit">提交订单</button>
+  </view>
+</view>
