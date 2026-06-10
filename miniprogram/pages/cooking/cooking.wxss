@@ -1,0 +1,36 @@
+@import "../orders/orders.wxss";
+
+.hero-wrap {
+  background: var(--color-cream);
+}
+
+.hero {
+  position: relative;
+  padding: 24rpx 32rpx 40rpx;
+  overflow: hidden;
+}
+
+.hero-content {
+  padding-top: 16rpx;
+}
+
+.client-hint {
+  margin-top: 20rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--color-brown-soft);
+  padding: 16rpx 0 4rpx;
+}
+
+.order-card {
+  border-left-color: #6abf69;
+}
+
+.status {
+  color: #4a9e4a;
+  background: #eef8ee;
+}
+
+.hero-bg {
+  background: linear-gradient(160deg, #8fbc8f 0%, #6a9a6a 50%, #a8c9a8 100%);
+}

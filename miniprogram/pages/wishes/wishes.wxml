@@ -1,0 +1,103 @@
+<view class="page" style="padding-bottom: {{pagePaddingBottom}}px;">
+  <view class="hero-wrap" style="padding-top: {{statusBarHeight}}px;">
+    <view class="hero">
+      <view class="hero-bg"></view>
+      <view class="hero-content">
+        <text class="hero-icon">💝</text>
+        <text class="hero-title">心愿单</text>
+        <text class="hero-sub">写下想吃的，等待审核</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="body">
+    <view class="add-section">
+      <view class="input-card">
+        <text class="add-prefix">✨</text>
+        <input
+          class="wish-input"
+          placeholder="比如：糖醋排骨、红烧肉"
+          placeholder-class="input-placeholder"
+          maxlength="30"
+          value="{{inputValue}}"
+          bindinput="onInput"
+          confirm-type="done"
+          bindconfirm="onAdd"
+        />
+      </view>
+      <view class="submit-card {{submitting ? 'submit-card-disabled' : ''}}" bindtap="onAdd">
+        <view class="submit-icon-wrap">
+          <text class="submit-icon">＋</text>
+        </view>
+        <text class="submit-label">添加心愿</text>
+      </view>
+    </view>
+
+    <view class="filter-tabs">
+      <view
+        class="filter-tab {{activeTab === 'applying' ? 'filter-tab-active' : ''}}"
+        data-tab="applying"
+        bindtap="onSwitchTab"
+      >
+        申请中
+        <text class="filter-count" wx:if="{{applyingList.length}}">{{applyingList.length}}</text>
+      </view>
+      <view
+        class="filter-tab {{activeTab === 'approved' ? 'filter-tab-active' : ''}}"
+        data-tab="approved"
+        bindtap="onSwitchTab"
+      >
+        已同意
+        <text class="filter-count" wx:if="{{approvedList.length}}">{{approvedList.length}}</text>
+      </view>
+      <view
+        class="filter-tab {{activeTab === 'rejected' ? 'filter-tab-active' : ''}}"
+        data-tab="rejected"
+        bindtap="onSwitchTab"
+      >
+        已驳回
+        <text class="filter-count" wx:if="{{rejectedList.length}}">{{rejectedList.length}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{currentList.length === 0}}">
+      <text class="empty-icon">✨</text>
+      <text class="empty-text" wx:if="{{activeTab === 'applying'}}">暂无申请中的心愿</text>
+      <text class="empty-text" wx:elif="{{activeTab === 'approved'}}">还没有已同意的心愿</text>
+      <text class="empty-text" wx:else>还没有已驳回的心愿</text>
+      <text class="empty-sub" wx:if="{{activeTab === 'applying'}}">在上方输入想吃的菜吧</text>
+    </view>
+
+    <view
+      class="wish-card wish-card-{{item.status}}"
+      wx:for="{{currentList}}"
+      wx:key="_id"
+    >
+      <view class="wish-thumb">
+        <text class="wish-thumb-icon">🍽</text>
+      </view>
+      <view class="wish-body">
+        <view class="wish-top">
+          <text class="wish-name">{{item.name}}</text>
+          <view class="wish-top-right">
+            <text class="wish-status wish-status-{{item.status}}">{{item.statusText}}</text>
+            <view
+              wx:if="{{item.canDelete}}"
+              class="delete-btn"
+              data-id="{{item._id}}"
+              bindtap="onDelete"
+            >
+              ×
+            </view>
+          </view>
+        </view>
+        <view class="wish-meta">
+          <view class="meta-chip" wx:for="{{item.timeLines}}" wx:for-item="line" wx:key="label">
+            <text class="meta-label">{{line.label}}</text>
+            <text class="meta-time">{{line.text}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,33 +1,71 @@
-<view class="page">
-  <view class="header">
-    <text class="title">今天想吃什么？</text>
-    <navigator url="/pages/orders/orders" class="link">查看订单</navigator>
-  </view>
-
-  <view class="dish-list">
-    <view class="dish-card" wx:for="{{dishes}}" wx:key="id">
-      <view class="dish-info">
-        <text class="dish-name">{{item.name}}</text>
-        <text class="dish-price">￥{{item.price}}</text>
+<view class="page" style="padding-bottom: {{pagePaddingBottom}}px;">
+  <view class="hero-wrap" style="padding-top: {{statusBarHeight}}px;">
+    <view class="hero {{heroExpanded ? 'hero-is-expanded' : ''}}" style="height: {{heroHeight}}px;" bindtap="onToggleHero">
+      <view class="hero-img-track" style="height: {{fullImgHeight}}px; transform: translate3d(0, {{imageOffsetY}}px, 0);">
+        <image class="hero-bg-img" src="/images/brand/logo.jpg" mode="widthFix" />
       </view>
-      <view class="dish-actions">
-        <view
-          class="btn minus"
-          wx:if="{{cart[item.id]}}"
-          data-id="{{item.id}}"
-          bindtap="onMinus"
-        >-</view>
-        <text class="qty" wx:if="{{cart[item.id]}}">{{cart[item.id]}}</text>
-        <view class="btn plus" data-id="{{item.id}}" bindtap="onAdd">+</view>
+      <view class="hero-fade-top"></view>
+      <view class="hero-fade-bottom"></view>
+      <view class="hero-content">
+        <view class="brand-hit" catchtap="onBrandTap">
+          <text class="brand-name">毛毛小厨</text>
+        </view>
       </view>
     </view>
   </view>
-
-  <view class="footer" wx:if="{{cartCount > 0}}">
-    <view class="summary">
-      <text class="count">已选 {{cartCount}} 份</text>
-      <text class="total">合计 ￥{{total}}</text>
+  <view class="body">
+    <view class="menu-loading" wx:if="{{menuLoading}}">
+      <text>菜单加载中…</text>
     </view>
-    <button class="submit-btn" bindtap="onSubmit">提交订单</button>
+    <view class="menu-empty" wx:elif="{{menuError}}">
+      <text>{{menuError}}</text>
+      <button class="retry-btn" bindtap="loadMenus">重试</button>
+    </view>
+    <view class="menu-empty" wx:elif="{{dishes.length === 0}}">
+      <text>暂无菜品，请在云数据库 menus 集合添加</text>
+      <button class="retry-btn" bindtap="loadMenus">刷新</button>
+    </view>
+    <view class="dish-list" wx:else>
+      <view class="dish-card {{cart[item._id] ? 'dish-card-active' : ''}}" wx:for="{{dishes}}" wx:key="_id">
+        <view class="dish-thumb">
+          <image wx:if="{{item.image}}" class="dish-image" src="{{item.image}}" mode="aspectFill" />
+          <view wx:else class="dish-emoji-wrap">
+            <text class="dish-emoji">{{item.emoji}}</text>
+          </view>
+        </view>
+        <view class="dish-info">
+          <view class="dish-name-row">
+            <text class="dish-name">{{item.name}}</text>
+            <text class="dish-tag" wx:if="{{item.tag}}">{{item.tag}}</text>
+          </view>
+          <text class="dish-price">{{item.unit}} {{" "}} {{" "}} X {{item.price}}</text>
+        </view>
+        <view class="dish-actions">
+          <view class="btn minus" wx:if="{{cart[item._id]}}" data-id="{{item._id}}" bindtap="onMinus">
+            −
+          </view>
+          <text class="qty" wx:if="{{cart[item._id]}}">{{cart[item._id]}}</text>
+          <view class="btn plus" data-id="{{item._id}}" bindtap="onAdd">+</view>
+        </view>
+      </view>
+    </view>
+    <view class="footer-hint" wx:if="{{cartCount === 0}}">
+      <text>👆 点 + 开始点菜吧</text>
+    </view>
+  </view>
+  <view class="footer" wx:if="{{cartCount > 0}}" style="bottom: {{footerBottom}}px;">
+    <view class="footer-inner">
+      <view class="summary">
+        <text class="count">已选 {{cartCount}} 份</text>
+        <view class="total-wrap">
+          <text class="total-label">合计</text>
+          <text class="total">{{total}}{{totalUnit}}</text>
+        </view>
+      </view>
+      <button class="submit-btn" bindtap="onSubmit">
+        <text class="submit-icon">🍳</text>
+        <text>告诉毛毛，开做吧</text>
+      </button>
+    </view>
   </view>
 </view>

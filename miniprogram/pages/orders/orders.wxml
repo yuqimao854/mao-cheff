@@ -1,23 +1,101 @@
-<view class="page">
-  <view class="header">
-    <text class="title">订单列表</text>
-    <navigator url="/pages/menu/menu" class="link">去点菜</navigator>
+<view class="page" style="padding-bottom: {{pagePaddingBottom}}px;">
+  <view class="hero" style="padding-top: {{statusBarHeight}}px;">
+    <view class="hero-bg"></view>
+    <view class="hero-content">
+      <text class="hero-icon">💝</text>
+      <text class="hero-title">心愿单</text>
+      <text class="hero-sub">想吃的、点过的都在这里</text>
+    </view>
   </view>
 
-  <view class="tip">新订单会自动刷新</view>
-
-  <view class="empty" wx:if="{{orders.length === 0}}">还没有订单</view>
-
-  <view class="order-card" wx:for="{{orders}}" wx:key="_id">
-    <view class="order-head">
-      <text class="time">{{item.timeText}}</text>
-      <text class="status">待制作</text>
+  <view class="body">
+    <view class="live-tip">
+      <view class="live-dot"></view>
+      <text>新订单会自动刷新</text>
     </view>
-    <view class="order-item" wx:for="{{item.items}}" wx:for-item="dish" wx:key="name">
-      <text class="name">{{dish.name}}</text>
-      <text class="qty">x{{dish.quantity}}</text>
-      <text class="subtotal">￥{{dish.price * dish.quantity}}</text>
+
+    <view class="empty" wx:if="{{orders.length === 0}}">
+      <text class="empty-icon">🍽</text>
+      <text class="empty-text">心愿单还是空的</text>
+      <text class="empty-sub">去菜单点几道想吃的吧</text>
     </view>
-    <view class="order-total">合计 ￥{{item.total}}</view>
+
+    <view class="order-card" wx:for="{{orders}}" wx:key="_id">
+      <view class="order-head">
+        <view class="order-time-wrap">
+          <text class="order-clock">🕐</text>
+          <text class="time">{{item.timeText}}</text>
+        </view>
+        <text class="status {{item.status === 'done' ? 'status-done' : ''}}">{{item.status === 'done' ? '已完成' : '制作中'}}</text>
+      </view>
+      <view class="order-items">
+        <view class="order-dish" wx:for="{{item.items}}" wx:for-item="dish" wx:for-index="dishIndex" wx:key="name">
+          <view class="order-item">
+            <text class="name">{{dish.name}}</text>
+            <text class="qty">×{{dish.quantity}}</text>
+            <text class="subtotal" wx:if="{{dish.price}}">{{dish.price * dish.quantity}}{{dish.unit}}</text>
+          </view>
+          <block wx:if="{{item.status === 'done'}}">
+            <view class="dish-feedback" wx:if="{{dish.comment || dish.feedbackImage}}">
+              <text class="feedback-comment" wx:if="{{dish.comment}}">💬 {{dish.comment}}</text>
+              <image
+                wx:if="{{dish.feedbackImage}}"
+                class="feedback-image"
+                src="{{dish.feedbackImage}}"
+                mode="aspectFill"
+                bindtap="onPreviewImage"
+                data-url="{{dish.feedbackImage}}"
+              />
+            </view>
+            <view
+              class="review-entry {{dish.comment || dish.feedbackImage ? 'review-entry-done' : ''}}"
+              data-order-id="{{item._id}}"
+              data-dish-index="{{dishIndex}}"
+              data-dish-name="{{dish.name}}"
+              bindtap="onOpenReview"
+            >
+              <text class="review-icon">💬</text>
+              <text wx:if="{{dish.comment || dish.feedbackImage}}">修改评价</text>
+              <text wx:else>写评价 / 传图</text>
+            </view>
+          </block>
+        </view>
+      </view>
+      <view class="order-foot" wx:if="{{item.total}}">
+        <text class="foot-label">合计</text>
+        <text class="order-total">{{item.total}}{{item.totalUnit}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showReview}}" bindtap="onCloseReview"></view>
+  <view class="modal" wx:if="{{showReview}}" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">{{reviewDishName}}</text>
+      <text class="modal-sub">吃完啦，写下评价或上传图片</text>
+    </view>
+    <textarea
+      class="modal-textarea"
+      placeholder="比如：味道超棒、下次还想吃…"
+      placeholder-class="textarea-placeholder"
+      maxlength="200"
+      value="{{reviewComment}}"
+      bindinput="onReviewInput"
+    />
+    <text class="char-count">{{reviewComment.length}}/200</text>
+    <view class="upload-area">
+      <view class="upload-preview" wx:if="{{reviewImage}}">
+        <image class="preview-img" src="{{reviewImage}}" mode="aspectFill" />
+        <view class="remove-img" bindtap="onRemoveReviewImage">×</view>
+      </view>
+      <view class="upload-btn" wx:else bindtap="onChooseReviewImage">
+        <text class="upload-icon">📷</text>
+        <text class="upload-text">上传图片</text>
+      </view>
+    </view>
+    <view class="modal-actions">
+      <button class="modal-btn cancel" bindtap="onCloseReview">取消</button>
+      <button class="modal-btn confirm" bindtap="onSaveReview">保存</button>
+    </view>
   </view>
 </view>

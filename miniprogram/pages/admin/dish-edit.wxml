@@ -1,0 +1,83 @@
+<view class="page" wx:if="{{pageReady}}">
+  <view class="form-card">
+    <view class="field">
+      <text class="label">菜名</text>
+      <input class="input" placeholder="如：番茄炒蛋" value="{{form.name}}" data-field="name" bindinput="onInput" />
+    </view>
+
+    <view class="field row">
+      <view class="field-half">
+        <text class="label">价格</text>
+        <input class="input" type="digit" placeholder="5" value="{{form.price}}" data-field="price" bindinput="onInput" />
+      </view>
+      <view class="field-half">
+        <text class="label">单位</text>
+        <input class="input" placeholder="😍" value="{{form.unit}}" data-field="unit" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="field row">
+      <view class="field-half">
+        <text class="label">图标 emoji</text>
+        <input class="input" placeholder="🍽" value="{{form.emoji}}" data-field="emoji" bindinput="onInput" />
+      </view>
+      <view class="field-half">
+        <text class="label">排序</text>
+        <input class="input" type="number" placeholder="999" value="{{form.sort}}" data-field="sort" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">标签</text>
+      <input class="input" placeholder="如：招牌（可选）" value="{{form.tag}}" data-field="tag" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">图片</text>
+      <view class="image-upload" bindtap="onChooseImage">
+        <image
+          wx:if="{{previewImage}}"
+          class="upload-preview"
+          src="{{previewImage}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="upload-placeholder">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击上传菜品图</text>
+        </view>
+        <view class="upload-mask" wx:if="{{uploadingImage}}">
+          <text>上传中…</text>
+        </view>
+      </view>
+      <view class="image-actions" wx:if="{{previewImage && !uploadingImage}}">
+        <text class="image-action" bindtap="onChooseImage">更换图片</text>
+        <text class="image-action muted" bindtap="onClearImage">清除</text>
+      </view>
+      <text class="hint">从相册或拍照上传，保存后存入云存储</text>
+    </view>
+
+    <view class="field switch-field">
+      <text class="label">上架展示</text>
+      <switch checked="{{form.enabled}}" color="#d4622a" bindchange="onEnabledChange" />
+    </view>
+  </view>
+
+  <button
+    wx:if="{{isEdit}}"
+    class="save-btn"
+    bindtap="onSave"
+    loading="{{saving}}"
+    disabled="{{saving}}"
+  >
+    保存修改
+  </button>
+  <button
+    wx:else
+    class="save-btn"
+    bindtap="onSave"
+    loading="{{saving}}"
+    disabled="{{saving}}"
+  >
+    添加菜品
+  </button>
+</view>

@@ -1,0 +1,114 @@
+<view class="page" style="padding-bottom: {{pagePaddingBottom}}px;">
+  <view class="hero-wrap" style="padding-top: {{statusBarHeight}}px;">
+    <view class="hero">
+      <view class="hero-bg"></view>
+      <view class="hero-content">
+        <text class="hero-icon">💬</text>
+        <text class="hero-title">评价中心</text>
+        <text class="hero-sub">做好的菜可以在这里评价</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="body">
+    <view class="live-tip">
+      <view class="live-dot"></view>
+      <text>新完成的菜会自动出现</text>
+    </view>
+
+    <view class="empty" wx:if="{{dishes.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">还没有可评价的菜</text>
+      <text class="empty-sub">等毛毛做好后就会出现在这里</text>
+    </view>
+
+    <view class="dish-card" wx:for="{{dishes}}" wx:key="id">
+      <view class="dish-head">
+        <view class="dish-title-wrap">
+          <text class="dish-name">{{item.dishName}}</text>
+          <text class="dish-qty">×{{item.quantity}}</text>
+        </view>
+        <text class="dish-time">{{item.timeText}}</text>
+      </view>
+
+      <view class="star-display" wx:if="{{item.rating}}">
+        <text
+          class="star {{star.active ? 'star-active' : ''}}"
+          wx:for="{{item.stars}}"
+          wx:for-item="star"
+          wx:key="value"
+        >
+          ★
+        </text>
+      </view>
+
+      <view class="review-content" wx:if="{{item.hasReview && (item.comment || item.feedbackImage)}}">
+        <text class="review-comment" wx:if="{{item.comment}}">{{item.comment}}</text>
+        <image
+          wx:if="{{item.feedbackImage}}"
+          class="review-image"
+          src="{{item.feedbackImage}}"
+          mode="aspectFill"
+          bindtap="onPreviewImage"
+          data-url="{{item.feedbackImage}}"
+        />
+      </view>
+
+      <view
+        class="review-entry {{item.hasReview ? 'review-entry-done' : ''}}"
+        data-order-id="{{item.orderId}}"
+        data-dish-index="{{item.dishIndex}}"
+        data-dish-name="{{item.dishName}}"
+        bindtap="onOpenReview"
+      >
+        <text class="review-icon">💬</text>
+        <text wx:if="{{item.hasReview}}">修改评价</text>
+        <text wx:else>去打分评价</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showReview}}" bindtap="onCloseReview"></view>
+  <view class="modal" wx:if="{{showReview}}" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">{{reviewDishName}}</text>
+      <text class="modal-sub">打星必填，评价和图片可选</text>
+    </view>
+    <view class="star-picker">
+      <text
+        class="star-picker-item {{reviewRating >= score ? 'star-picker-active' : ''}}"
+        wx:for="{{starScores}}"
+        wx:for-item="score"
+        wx:key="*this"
+        data-score="{{score}}"
+        bindtap="onSelectRating"
+      >
+        ★
+      </text>
+    </view>
+    <text class="rating-hint">{{reviewRating ? reviewRating + ' 星' : '点击星星打分'}}</text>
+    <textarea
+      class="modal-textarea"
+      placeholder="比如：味道超棒、下次还想吃…"
+      placeholder-class="textarea-placeholder"
+      maxlength="200"
+      value="{{reviewComment}}"
+      bindinput="onReviewInput"
+    />
+    <text class="char-count">{{reviewComment.length}}/200</text>
+    <view class="upload-area">
+      <view class="upload-preview" wx:if="{{reviewImage}}">
+        <image class="preview-img" src="{{reviewImage}}" mode="aspectFill" />
+        <view class="remove-img" bindtap="onRemoveReviewImage">×</view>
+      </view>
+      <view class="upload-btn" wx:else bindtap="onChooseReviewImage">
+        <text class="upload-icon">📷</text>
+        <text class="upload-text">上传图片</text>
+      </view>
+    </view>
+    <view class="modal-actions">
+      <button class="modal-btn cancel" bindtap="onCloseReview">取消</button>
+      <button class="modal-btn confirm" bindtap="onSaveReview">保存</button>
+    </view>
+  </view>
+</view>

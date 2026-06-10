@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="tip-bar">
+    <view class="live-dot"></view>
+    <text>待制作订单，做好后点「做好了」</text>
+  </view>
+
+  <view class="empty" wx:if="{{orders.length === 0}}">
+    <text class="empty-icon">✨</text>
+    <text class="empty-text">暂无待制作订单</text>
+  </view>
+
+  <view class="order-card" wx:for="{{orders}}" wx:key="_id">
+    <view class="order-head">
+      <view class="order-time-wrap">
+        <text class="order-clock">🕐</text>
+        <text class="time">{{item.timeText}}</text>
+      </view>
+      <text class="status">制作中</text>
+    </view>
+    <view class="order-items">
+      <view class="order-dish" wx:for="{{item.items}}" wx:for-item="dish" wx:key="name">
+        <view class="order-item">
+          <text class="name">{{dish.name}}</text>
+          <text class="qty">×{{dish.quantity}}</text>
+          <text class="subtotal" wx:if="{{dish.price}}">{{dish.price * dish.quantity}}{{dish.unit}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="order-foot" wx:if="{{item.total}}">
+      <text class="foot-label">合计</text>
+      <text class="order-total">{{item.total}}{{item.totalUnit}}</text>
+    </view>
+    <button
+      class="done-btn"
+      data-id="{{item._id}}"
+      bindtap="onMarkDone"
+      disabled="{{processingId === item._id}}"
+    >
+      做好了
+    </button>
+  </view>
+</view>

@@ -1,0 +1,76 @@
+@import "../orders/orders.wxss";
+
+.page {
+  min-height: 100vh;
+  background: var(--color-cream);
+  padding: 24rpx 28rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.tip-bar {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+  padding: 16rpx 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: #6a9a6a;
+  border: 2rpx solid #e8f0e8;
+}
+
+.live-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #6abf69;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 120rpx 40rpx;
+  color: #a09080;
+  font-size: 28rpx;
+}
+
+.empty-icon {
+  font-size: 56rpx;
+}
+
+.done-btn {
+  margin-top: 20rpx;
+  background: linear-gradient(135deg, #e07838 0%, #d4622a 100%);
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  padding: 4rpx 0;
+}
+
+.done-btn::after {
+  border: none;
+}
+
+.order-card {
+  border-left-color: #6abf69;
+}
+
+.status {
+  color: #4a9e4a;
+  background: #eef8ee;
+}

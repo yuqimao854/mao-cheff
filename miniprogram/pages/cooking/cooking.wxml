@@ -1,0 +1,60 @@
+<view class="page" style="padding-bottom: {{pagePaddingBottom}}px;">
+  <view class="hero-wrap" style="padding-top: {{statusBarHeight}}px;">
+    <view class="hero">
+      <view class="hero-bg"></view>
+      <view class="hero-content">
+        <text class="hero-icon">🍳</text>
+        <text class="hero-title">制作中</text>
+        <text class="hero-sub">已下单的菜会出现在这里</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="body">
+    <view class="live-tip">
+      <view class="live-dot"></view>
+      <text>新订单会自动刷新</text>
+    </view>
+
+    <view class="empty" wx:if="{{orders.length === 0}}">
+      <text class="empty-icon">✨</text>
+      <text class="empty-text">暂无待制作订单</text>
+      <text class="empty-sub">先去点几道菜吧</text>
+    </view>
+
+    <view class="order-card" wx:for="{{orders}}" wx:key="_id">
+      <view class="order-head">
+        <view class="order-time-wrap">
+          <text class="order-clock">🕐</text>
+          <text class="time">{{item.timeText}}</text>
+        </view>
+        <text class="status">制作中</text>
+      </view>
+      <view class="order-items">
+        <view class="order-dish" wx:for="{{item.items}}" wx:for-item="dish" wx:key="name">
+          <view class="order-item">
+            <text class="name">{{dish.name}}</text>
+            <text class="qty">×{{dish.quantity}}</text>
+            <text class="subtotal" wx:if="{{dish.price}}">{{dish.price * dish.quantity}}{{dish.unit}}</text>
+          </view>
+          <view class="dish-feedback" wx:if="{{dish.comment || dish.feedbackImage}}">
+            <text class="feedback-comment" wx:if="{{dish.comment}}">💬 {{dish.comment}}</text>
+            <image
+              wx:if="{{dish.feedbackImage}}"
+              class="feedback-image"
+              src="{{dish.feedbackImage}}"
+              mode="aspectFill"
+              bindtap="onPreviewImage"
+              data-url="{{dish.feedbackImage}}"
+            />
+          </view>
+        </view>
+      </view>
+      <view class="order-foot" wx:if="{{item.total}}">
+        <text class="foot-label">合计</text>
+        <text class="order-total">{{item.total}}{{item.totalUnit}}</text>
+      </view>
+      <view class="client-hint">毛毛正在做，请稍等～</view>
+    </view>
+  </view>
+</view>

@@ -1,14 +1,48 @@
 {
   "pages": [
     "pages/menu/menu",
-    "pages/orders/orders"
+    "pages/wishes/wishes",
+    "pages/cooking/cooking",
+    "pages/reviews/reviews",
+    "pages/orders/orders",
+    "pages/admin/login",
+    "pages/admin/index",
+    "pages/admin/wishes",
+    "pages/admin/kitchen",
+    "pages/admin/dishes",
+    "pages/admin/dish-edit"
   ],
   "window": {
-    "backgroundColor": "#F7F3EF",
+    "backgroundColor": "#FAF6F0",
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#F7F3EF",
+    "navigationBarBackgroundColor": "#FAF6F0",
     "navigationBarTitleText": "毛毛小厨",
     "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#b0a090",
+    "selectedColor": "#d4622a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "菜单"
+      },
+      {
+        "pagePath": "pages/wishes/wishes",
+        "text": "心愿单"
+      },
+      {
+        "pagePath": "pages/cooking/cooking",
+        "text": "制作中"
+      },
+      {
+        "pagePath": "pages/reviews/reviews",
+        "text": "评价中心"
+      }
+    ]
   },
   "sitemapLocation": "sitemap.json",
   "style": "v2",

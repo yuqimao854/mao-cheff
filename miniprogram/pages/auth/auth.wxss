@@ -1,0 +1,277 @@
+.page {
+  min-height: 100vh;
+  background: #f7f3ef;
+  padding-bottom: 48rpx;
+}
+
+.hero {
+  position: relative;
+  height: 380rpx;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #c45c26 0%, #e8924a 50%, #f7d4b8 100%);
+  border-radius: 0 0 48rpx 48rpx;
+}
+
+.nav-bar {
+  position: relative;
+  z-index: 2;
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+}
+
+.back-btn {
+  width: 64rpx;
+  height: 64rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.back-icon {
+  font-size: 48rpx;
+  color: #fff;
+  line-height: 1;
+  margin-top: -4rpx;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 24rpx;
+}
+
+.hero-icon {
+  width: 96rpx;
+  height: 96rpx;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  margin-bottom: 20rpx;
+  backdrop-filter: blur(8px);
+}
+
+.hero-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+
+.hero-sub {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.card {
+  margin: -56rpx 32rpx 0;
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 36rpx 32rpx 40rpx;
+  box-shadow: 0 16rpx 48rpx rgba(61, 44, 30, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+.wechat-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 28rpx 28rpx;
+  background: linear-gradient(135deg, #f0faf4 0%, #e8f8ee 100%);
+  border: 2rpx solid #b8e6c8;
+  border-radius: 20rpx;
+  margin-bottom: 36rpx;
+  line-height: normal;
+  text-align: left;
+}
+
+.wechat-btn::after {
+  border: none;
+}
+
+.wechat-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  background: #07c160;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.wechat-icon {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.wechat-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.wechat-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a7a42;
+  margin-bottom: 4rpx;
+}
+
+.wechat-desc {
+  font-size: 22rpx;
+  color: #6aab7e;
+}
+
+.wechat-arrow {
+  font-size: 40rpx;
+  color: #07c160;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.section-line {
+  flex: 1;
+  height: 1rpx;
+  background: #f0ebe5;
+}
+
+.section-label {
+  margin: 0 24rpx;
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+.profile-card {
+  background: #faf7f4;
+  border-radius: 20rpx;
+  padding: 36rpx 28rpx;
+  margin-bottom: 36rpx;
+}
+
+.avatar-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 32rpx;
+  line-height: normal;
+}
+
+.avatar-picker::after {
+  border: none;
+}
+
+.avatar-ring {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 16rpx;
+}
+
+.avatar-img,
+.avatar-placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  box-shadow: 0 8rpx 24rpx rgba(196, 92, 38, 0.15);
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #fff8f3, #f0e6dc);
+}
+
+.avatar-emoji {
+  font-size: 52rpx;
+  opacity: 0.7;
+}
+
+.avatar-badge {
+  position: absolute;
+  right: 4rpx;
+  bottom: 4rpx;
+  width: 44rpx;
+  height: 44rpx;
+  background: #c45c26;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 32rpx;
+  line-height: 44rpx;
+  text-align: center;
+  border: 3rpx solid #fff;
+  box-shadow: 0 4rpx 12rpx rgba(196, 92, 38, 0.3);
+}
+
+.avatar-hint {
+  font-size: 24rpx;
+  color: #c45c26;
+}
+
+.nickname-box {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(61, 44, 30, 0.04);
+}
+
+.field-label {
+  display: block;
+  font-size: 24rpx;
+  color: #aaa;
+  margin-bottom: 12rpx;
+}
+
+.nickname-input {
+  font-size: 32rpx;
+  color: #3d2c1e;
+  font-weight: 500;
+}
+
+.input-placeholder {
+  color: #d0c8c0;
+  font-weight: 400;
+}
+
+.confirm-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #c45c26 0%, #e07838 100%);
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 10rpx 0;
+  box-shadow: 0 12rpx 32rpx rgba(196, 92, 38, 0.35);
+  letter-spacing: 2rpx;
+}
+
+.confirm-btn::after {
+  border: none;
+}

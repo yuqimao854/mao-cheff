@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="header">
+    <text class="title">毛毛小厨 · 管理</text>
+    <text class="sub">仅管理员可见</text>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-card" bindtap="onGoWishes">
+      <view class="menu-icon">💝</view>
+      <view class="menu-body">
+        <text class="menu-title">心愿审核</text>
+        <text class="menu-desc">处理家人提交的心愿菜</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="menu-card" bindtap="onGoDishes">
+      <view class="menu-icon">🍽</view>
+      <view class="menu-body">
+        <text class="menu-title">菜单管理</text>
+        <text class="menu-desc">添加、编辑菜品与上下架</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="menu-card" bindtap="onGoCooking">
+      <view class="menu-icon">🍳</view>
+      <view class="menu-body">
+        <text class="menu-title">制作中</text>
+        <text class="menu-desc">管理端查看订单并标记完成</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="logout-wrap">
+    <button class="logout-btn" bindtap="onLogout">退出管理</button>
+  </view>
+</view>

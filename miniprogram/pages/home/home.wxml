@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-bg"></view>
+    <view class="hero-content">
+      <view class="logo-wrap">
+        <text class="logo-icon">🍳</text>
+      </view>
+      <text class="brand">毛毛小厨</text>
+      <text class="tagline">家的味道，一键点达</text>
+    </view>
+  </view>
+  <view class="card" wx:if="{{!loggedIn}}">
+    <text class="card-title">欢迎光临</text>
+    <text class="card-desc">选择登录方式开始点菜</text>
+    <button class="btn btn-primary" bindtap="onUserLogin">
+      <text class="btn-icon">👤</text>
+      <view class="btn-text">
+        <text class="btn-label">用户登录</text>
+        <text class="btn-sub">填写昵称，订单可识别身份</text>
+      </view>
+    </button>
+    <button class="btn btn-outline" bindtap="onGuestLogin">
+      <text class="btn-icon">🎫</text>
+      <view class="btn-text">
+        <text class="btn-label">游客登录</text>
+        <text class="btn-sub">免填信息，快速开始点菜</text>
+      </view>
+    </button>
+  </view>
+  <view class="card" wx:else>
+    <text class="card-title">欢迎回来</text>
+    <view class="welcome-user">
+      <image wx:if="{{session.avatarUrl}}" class="welcome-avatar" src="{{session.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="welcome-avatar welcome-avatar-empty">
+        {{session.role === 'guest' ? '游' : session.nickName[0]}}
+      </view>
+      <view class="welcome-info">
+        <text class="welcome-name">{{session.nickName}}</text>
+        <text class="role-badge role-{{session.role}}">{{roleLabel}}</text>
+      </view>
+    </view>
+    <button class="btn btn-primary" bindtap="onContinue">进入点菜</button>
+    <button class="btn btn-ghost" bindtap="onSwitchAccount">切换身份</button>
+  </view>
+  <view class="roles-tip">
+    <text class="roles-title">权限说明</text>
+    <view class="role-item">
+      <text class="role-dot guest"></text>
+      <text class="role-text">游客：可点菜下单</text>
+    </view>
+    <view class="role-item">
+      <text class="role-dot user"></text>
+      <text class="role-text">用户：可点菜，订单显示昵称</text>
+    </view>
+    <view class="role-item">
+      <text class="role-dot admin"></text>
+      <text class="role-text">管理员：独立入口，可查看全部订单</text>
+    </view>
+  </view>
+</view>

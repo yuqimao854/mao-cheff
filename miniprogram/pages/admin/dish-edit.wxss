@@ -1,0 +1,140 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-cream);
+  padding: 24rpx 28rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 8rpx 28rpx 28rpx;
+  border: 2rpx solid #f3ebe3;
+  box-shadow: 0 8rpx 28rpx rgba(74, 55, 40, 0.05);
+}
+
+.field {
+  padding-top: 24rpx;
+}
+
+.row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.field-half {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  font-size: 26rpx;
+  color: #a09080;
+  margin-bottom: 12rpx;
+}
+
+.input {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  background: #faf6f0;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #4a3728;
+}
+
+.hint {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #b0a090;
+  line-height: 1.5;
+}
+
+.switch-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.switch-field .label {
+  margin-bottom: 0;
+}
+
+.image-upload {
+  position: relative;
+  width: 100%;
+  height: 320rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #faf6f0;
+  border: 2rpx dashed #e8ddd3;
+}
+
+.upload-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.upload-icon {
+  font-size: 56rpx;
+  line-height: 1;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #a09080;
+}
+
+.upload-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 28rpx;
+  color: #4a3728;
+}
+
+.image-actions {
+  display: flex;
+  gap: 28rpx;
+  margin-top: 16rpx;
+}
+
+.image-action {
+  font-size: 26rpx;
+  color: #d4622a;
+}
+
+.image-action.muted {
+  color: #a09080;
+}
+
+.save-btn {
+  margin: 36rpx 0 0;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #e07838, #d4622a);
+  border-radius: 44rpx;
+}
+
+.save-btn::after {
+  border: none;
+}

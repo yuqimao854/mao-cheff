@@ -1,3 +1,12 @@
 page {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  --tab-bar-height: 112rpx;
+  --color-primary: #d4622a;
+  --color-primary-light: #f0a070;
+  --color-warm: #fff8f2;
+  --color-cream: #faf6f0;
+  --color-brown: #4a3728;
+  --color-brown-soft: #8c7355;
+  --color-card: #ffffff;
+  --shadow-soft: 0 8rpx 32rpx rgba(74, 55, 40, 0.08);
 }
